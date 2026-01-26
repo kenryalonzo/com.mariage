@@ -45,18 +45,19 @@ export default function Hero({ lang }: HeroProps) {
                     {/* Text Block with Glassmorphism */}
                     <div className="space-y-3 rounded-2xl bg-[color:var(--brand-royal)]/15 backdrop-blur-md px-6 py-6 border border-white/10">
                         <h1 className="font-serif text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                            {t.heroTitle.split(" ").slice(0, 3).join(" ")} <br />
-                            <span className="text-[color:var(--brand-gold)] italic">
-                                {t.heroTitle.split(" ").slice(3).join(" ")}
+                            Un vase <span className="text-[color:var(--brand-gold)]">d'honneur</span>
+                            <br />
+                            <span className="italic">
+                                pour ta gloire
                             </span>
                         </h1>
                         <div className="mx-auto max-w-2xl pb-1 pt-3">
-                            <p className="text-white/90 text-lg md:text-xl font-[family-name:var(--font-script)] leading-relaxed">
+                            <p className="text-white text-xl md:text-2xl font-[family-name:var(--font-script)] leading-relaxed">
                                 &quot;{t.verse.split("(")[0].trim()}&quot;
                             </p>
                             <div className="mt-2 flex items-center justify-center gap-2">
                                 <span className="h-px w-6 bg-[color:var(--brand-gold)]/50"></span>
-                                <p className="text-[color:var(--brand-gold)] font-bold text-[10px] tracking-[0.2em] uppercase font-[family-name:var(--font-body)]">
+                                <p className="text-[color:var(--brand-gold)] font-bold text-xs tracking-[0.2em] uppercase font-[family-name:var(--font-body)]">
                                     2 Timothée 2:21
                                 </p>
                                 <span className="h-px w-6 bg-[color:var(--brand-gold)]/50"></span>
