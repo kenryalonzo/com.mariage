@@ -22,7 +22,7 @@ export default function Header({ lang, setLang }: HeaderProps) {
     ];
 
     return (
-        <nav className="fixed top-0 z-50 w-full border-b border-white/5 bg-[color:var(--brand-royal)]/20 backdrop-blur-lg transition-all">
+        <nav className="fixed top-0 z-50 w-full border-b border-white/5 bg-[color:var(--brand-royal)]/10 backdrop-blur-lg transition-all">
             <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-6 lg:px-12">
                 {/* Logo */}
                 <div className="flex items-center gap-2">

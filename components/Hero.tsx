@@ -26,8 +26,8 @@ export default function Hero({ lang }: HeroProps) {
             {/* Background Layer */}
             <div className="absolute inset-0 z-0">
                 {/* Light Overlay for Readability */}
-                <div className="absolute inset-0 bg-[color:var(--brand-royal)]/20 z-10"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/30 z-20"></div>
+                <div className="absolute inset-0 bg-[color:var(--brand-royal)]/10 z-10"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20 z-20"></div>
                 {/* Hero Image */}
                 <img
                     alt="Golden vase texture background"
@@ -43,7 +43,7 @@ export default function Hero({ lang }: HeroProps) {
                     <Church className="h-7 w-7 text-[color:var(--brand-gold)] opacity-80" />
 
                     {/* Text Block with Glassmorphism */}
-                    <div className="space-y-3 rounded-2xl bg-[color:var(--brand-royal)]/15 backdrop-blur-md px-6 py-6 border border-white/10">
+                    <div className="space-y-3 rounded-2xl bg-black/5 backdrop-blur-md px-6 py-6 border border-white/10">
                         <h1 className="font-serif text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
                             Un vase <span className="text-[color:var(--brand-gold)]">d'honneur</span>
                             <br />
