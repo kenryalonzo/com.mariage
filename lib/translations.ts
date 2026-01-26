@@ -1,4 +1,4 @@
-export type Lang = "fr" | "en";
+export type Lang = "fr" | "en" | "de";
 
 export const translations = {
   fr: {
@@ -125,5 +125,66 @@ export const translations = {
     partners: ["Venue", "Caterer", "Photo/Video", "Decor", "Music", "Other"],
     partnerLabel: "Partner",
     partnerHint: "To be completed",
+  },
+  de: {
+    coupleName: "Name & Name",
+    heroTitle: "Ein Gefäß der Ehre für Deine Herrlichkeit",
+    verse:
+      "Wenn nun jemand sich von diesen reinigt, wird er ein Gefäß zur Ehre sein, geheiligt, nützlich dem Hausherrn, zu jedem guten Werk bereitet. (2. Timotheus 2:21)",
+    nav: {
+      home: "Startseite",
+      saveTheDate: "Save the date",
+      story: "Unsere Geschichte",
+      info: "Praktische Infos",
+      rsvp: "RSVP",
+      gallery: "Galerie",
+      thanks: "Danksagung",
+    },
+    countdownLabel: "Countdown",
+    days: "Tage",
+    hours: "Stunden",
+    minutes: "Minuten",
+    seconds: "Sekunden",
+    saveTheDateTitle: "SAVE THE DATE",
+    dateLabel: "30. August 2026",
+    storyTitle: "Unsere Geschichte",
+    storySubtitle: "Ein immersives Video, das unsere Geschichte erzählt.",
+    storyPlay: "Video abspielen",
+    storyMusic: "Sanfte Musik",
+    infoTitle: "Praktische Infos",
+    ceremony: "Zeremonie",
+    reception: "Empfang",
+    parking: "Parkplätze für alle Fahrzeuge verfügbar",
+    dressCode: "Dresscode",
+    dressCodeRule: "Schlicht, keine Extravaganz",
+    rsvpTitle: "RSVP",
+    rsvpSubtitle:
+      "Bitte bestätigen Sie Ihre Teilnahme, damit wir Sie angemessen empfangen können.",
+    fullName: "Vollständiger Name",
+    attendance: "Teilnahme",
+    yes: "Ja",
+    no: "Nein",
+    guestsCount: "Anzahl der Gäste",
+    mealChoice: "Menüwahl",
+    allergies: "Allergien / Einschränkungen",
+    message: "Nachricht an das Brautpaar",
+    invitationOption: "Personalisierte digitale Einladung erstellen",
+    confirm: "Teilnahme bestätigen",
+    inviteTitle: "Digitale Einladungskarte",
+    inviteSubtitle:
+      "Nach der RSVP können Sie eine blau/gold/weiße Einladung mit QR-Code herunterladen.",
+    galleryTitle: "Foto- & Videogalerie",
+    galleryTabs: {
+      before: "Vorher",
+      during: "Während",
+      after: "Nachher",
+    },
+    uploadHint: "Gäste-Upload via QR-Code (später zu verbinden).",
+    thanksTitle: "Partner / Danksagung",
+    thanksSubtitle: "Vielen Dank an alle, die diesen Tag möglich machen.",
+    siteBy: "Website-Designer",
+    partners: ["Veranstaltungsort", "Catering", "Foto/Video", "Dekoration", "Musik", "Sonstiges"],
+    partnerLabel: "Partner",
+    partnerHint: "Noch zu vervollständigen",
   },
 };

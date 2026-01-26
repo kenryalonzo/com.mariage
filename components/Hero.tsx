@@ -26,8 +26,8 @@ export default function Hero({ lang }: HeroProps) {
             {/* Background Layer */}
             <div className="absolute inset-0 z-0">
                 {/* Light Overlay for Readability */}
-                <div className="absolute inset-0 bg-[color:var(--brand-royal)]/30 z-10"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40 z-20"></div>
+                <div className="absolute inset-0 bg-[color:var(--brand-royal)]/20 z-10"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/30 z-20"></div>
                 {/* Hero Image */}
                 <img
                     alt="Golden vase texture background"
@@ -51,7 +51,7 @@ export default function Hero({ lang }: HeroProps) {
                             </span>
                         </h1>
                         <div className="mx-auto max-w-2xl pb-1 pt-3">
-                            <p className="text-white/90 text-base md:text-lg font-[family-name:var(--font-script)] leading-relaxed">
+                            <p className="text-white/90 text-lg md:text-xl font-[family-name:var(--font-script)] leading-relaxed">
                                 &quot;{t.verse.split("(")[0].trim()}&quot;
                             </p>
                             <div className="mt-2 flex items-center justify-center gap-2">

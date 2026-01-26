@@ -22,28 +22,28 @@ export default function Header({ lang, setLang }: HeaderProps) {
     ];
 
     return (
-        <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-[color:var(--brand-royal)]/30 backdrop-blur-md transition-all">
-            <div className="mx-auto flex h-24 w-full max-w-7xl items-center justify-between px-6 lg:px-12">
+        <nav className="fixed top-0 z-50 w-full border-b border-white/5 bg-[color:var(--brand-royal)]/20 backdrop-blur-lg transition-all">
+            <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-6 lg:px-12">
                 {/* Logo */}
-                <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--brand-gold)] bg-[color:var(--brand-royal)]/50 text-[color:var(--brand-gold)]">
-                        <Gem className="h-5 w-5" />
+                <div className="flex items-center gap-2">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[color:var(--brand-gold)] bg-[color:var(--brand-royal)]/50 text-[color:var(--brand-gold)]">
+                        <Gem className="h-4 w-4" />
                     </div>
                     <div className="flex flex-col">
-                        <h2 className="font-serif text-2xl font-bold leading-none tracking-wider text-white">
+                        <h2 className="font-serif text-lg font-bold leading-none tracking-wider text-white">
                             M & J
                         </h2>
-                        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[color:var(--brand-gold)]">
+                        <span className="font-sans text-[8px] font-bold uppercase tracking-[0.2em] text-[color:var(--brand-gold)]">
                             Royal Wedding
                         </span>
                     </div>
                 </div>
 
                 {/* Desktop Menu */}
-                <div className="hidden flex-1 justify-center gap-10 md:flex">
+                <div className="hidden flex-1 justify-center gap-8 md:flex">
                     {sections.map((s) => (
                         <a key={s.id} href={`#${s.id}`} className="group relative py-2">
-                            <span className="font-sans text-sm font-medium uppercase tracking-widest text-white transition-colors group-hover:text-[color:var(--brand-gold)]">
+                            <span className="font-sans text-xs font-medium uppercase tracking-widest text-white transition-colors group-hover:text-[color:var(--brand-gold)]">
                                 {s.label}
                             </span>
                             <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-[color:var(--brand-gold)] transition-all duration-300 group-hover:w-full"></span>
@@ -53,11 +53,11 @@ export default function Header({ lang, setLang }: HeaderProps) {
 
                 {/* Language / Actions */}
                 <div className="flex items-center gap-4">
-                    <div className="hidden rounded-full border border-white/10 bg-white/5 p-1 sm:flex">
+                    <div className="hidden rounded-full border border-white/10 bg-white/5 p-0.5 sm:flex">
                         <button
                             onClick={() => setLang("en")}
                             className={classNames(
-                                "rounded-full px-3 py-1.5 text-xs font-bold transition-colors",
+                                "rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors",
                                 lang === "en"
                                     ? "bg-[color:var(--brand-gold)] text-[color:var(--brand-royal)] shadow-sm"
                                     : "text-white hover:bg-white/10"
@@ -68,7 +68,7 @@ export default function Header({ lang, setLang }: HeaderProps) {
                         <button
                             onClick={() => setLang("fr")}
                             className={classNames(
-                                "rounded-full px-3 py-1.5 text-xs font-bold transition-colors",
+                                "rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors",
                                 lang === "fr"
                                     ? "bg-[color:var(--brand-gold)] text-[color:var(--brand-royal)] shadow-sm"
                                     : "text-white hover:bg-white/10"
@@ -76,11 +76,22 @@ export default function Header({ lang, setLang }: HeaderProps) {
                         >
                             FR
                         </button>
+                        <button
+                            onClick={() => setLang("de")}
+                            className={classNames(
+                                "rounded-full px-2.5 py-1 text-[10px] font-bold transition-colors",
+                                lang === "de"
+                                    ? "bg-[color:var(--brand-gold)] text-[color:var(--brand-royal)] shadow-sm"
+                                    : "text-white hover:bg-white/10"
+                            )}
+                        >
+                            DE
+                        </button>
                     </div>
 
                     {/* Mobile Menu Trigger */}
                     <button className="text-white md:hidden">
-                        <Menu className="h-8 w-8" />
+                        <Menu className="h-6 w-6" />
                     </button>
                 </div>
             </div>
