@@ -9,9 +9,10 @@ function classNames(...values: Array<string | false | null | undefined>) {
 interface HeaderProps {
     lang: Lang;
     setLang: (lang: Lang) => void;
+    onOpenRSVP: () => void;
 }
 
-export default function Header({ lang, setLang }: HeaderProps) {
+export default function Header({ lang, setLang, onOpenRSVP }: HeaderProps) {
     const t = translations[lang];
 
     const sections = [
@@ -42,12 +43,25 @@ export default function Header({ lang, setLang }: HeaderProps) {
                 {/* Desktop Menu */}
                 <div className="hidden flex-1 justify-center gap-8 md:flex">
                     {sections.map((s) => (
-                        <a key={s.id} href={`#${s.id}`} className="group relative py-2">
-                            <span className="font-sans text-xs font-medium uppercase tracking-widest text-white transition-colors group-hover:text-[color:var(--brand-gold)]">
-                                {s.label}
-                            </span>
-                            <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-[color:var(--brand-gold)] transition-all duration-300 group-hover:w-full"></span>
-                        </a>
+                        s.id === "rsvp" ? (
+                            <button
+                                key={s.id}
+                                onClick={onOpenRSVP}
+                                className="group relative py-2"
+                            >
+                                <span className="font-sans text-xs font-medium uppercase tracking-widest text-white transition-colors group-hover:text-[color:var(--brand-gold)]">
+                                    {s.label}
+                                </span>
+                                <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-[color:var(--brand-gold)] transition-all duration-300 group-hover:w-full"></span>
+                            </button>
+                        ) : (
+                            <a key={s.id} href={`#${s.id}`} className="group relative py-2">
+                                <span className="font-sans text-xs font-medium uppercase tracking-widest text-white transition-colors group-hover:text-[color:var(--brand-gold)]">
+                                    {s.label}
+                                </span>
+                                <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-[color:var(--brand-gold)] transition-all duration-300 group-hover:w-full"></span>
+                            </a>
+                        )
                     ))}
                 </div>
 

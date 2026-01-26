@@ -15,7 +15,7 @@ export default function Footer({ lang }: FooterProps) {
                         © {new Date().getFullYear()} {t.coupleName}
                     </p>
                     <p className="text-sm text-[color:var(--brand-royal-ink)]/70">
-                        {t.siteBy} : à compléter
+                        {t.siteBy} : <a href="https://www.linkedin.com/in/nathanael-fotie-fotie-740807324/">Nathanaël</a> 
                     </p>
                 </div>
             </div>

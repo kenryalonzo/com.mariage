@@ -17,14 +17,15 @@ export default function Story({ lang }: StoryProps) {
 
     useEffect(() => {
         if (!isStoryMusicOn) return;
-        const audio = new Audio("/story-music.mp3");
-        audio.loop = true;
-        audio.volume = 0.35;
-        void audio.play();
-        return () => {
-            audio.pause();
-            audio.src = "";
-        };
+        // Audio file not available yet
+        // const audio = new Audio("/story-music.mp3");
+        // audio.loop = true;
+        // audio.volume = 0.35;
+        // void audio.play();
+        // return () => {
+        //     audio.pause();
+        //     audio.src = "";
+        // };
     }, [isStoryMusicOn]);
 
     return (

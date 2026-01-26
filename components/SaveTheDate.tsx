@@ -6,11 +6,12 @@ import { useMemo } from "react";
 
 interface SaveTheDateProps {
     lang: Lang;
+    onOpenRSVP: () => void;
 }
 
 const WEDDING_DATE_ISO = "2026-08-30T14:00:00+01:00";
 
-export default function SaveTheDate({ lang }: SaveTheDateProps) {
+export default function SaveTheDate({ lang, onOpenRSVP }: SaveTheDateProps) {
     const t = translations[lang];
     const weddingDate = useMemo(() => new Date(WEDDING_DATE_ISO), []);
     const countdown = useCountdown(weddingDate);
@@ -36,13 +37,13 @@ export default function SaveTheDate({ lang }: SaveTheDateProps) {
                             {t.hours.toLowerCase()} · {formatTwoDigits(countdown.minutes)}{" "}
                             {t.minutes.toLowerCase()}
                         </p>
-                        <a
-                            href="#rsvp"
+                        <button
+                            onClick={onOpenRSVP}
                             className="mt-8 inline-flex items-center gap-2 rounded-full bg-[color:var(--brand-royal)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-transform hover:scale-[1.01]"
                         >
                             <Send className="h-4 w-4" />
                             {t.nav.rsvp}
-                        </a>
+                        </button>
                     </div>
                 </div>
             </div>

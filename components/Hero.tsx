@@ -5,11 +5,12 @@ import { useMemo } from "react";
 
 interface HeroProps {
     lang: Lang;
+    onOpenRSVP: () => void;
 }
 
 const WEDDING_DATE_ISO = "2026-08-30T14:00:00+01:00";
 
-export default function Hero({ lang }: HeroProps) {
+export default function Hero({ lang, onOpenRSVP }: HeroProps) {
     const t = translations[lang];
     const weddingDate = useMemo(() => new Date(WEDDING_DATE_ISO), []);
     const countdown = useCountdown(weddingDate);
@@ -88,8 +89,8 @@ export default function Hero({ lang }: HeroProps) {
 
                     {/* CTA Actions */}
                     <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row">
-                        <a
-                            href="#rsvp"
+                        <button
+                            onClick={onOpenRSVP}
                             className="group relative overflow-hidden rounded-xl bg-gradient-gold px-8 py-3 font-sans text-xs font-bold uppercase tracking-widest text-[color:var(--brand-royal)] shadow-[0_0_15px_rgba(212,160,23,0.4)] transition-all hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(212,160,23,0.6)]"
                         >
                             <span className="relative z-10 flex items-center gap-2">
@@ -97,7 +98,7 @@ export default function Hero({ lang }: HeroProps) {
                                 <ArrowRight className="h-4 w-4" />
                             </span>
                             <div className="absolute inset-0 translate-y-full bg-white/20 transition-transform duration-300 group-hover:translate-y-0"></div>
-                        </a>
+                        </button>
                         <a
                             href="#infos"
                             className="flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-sans text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white/10"
