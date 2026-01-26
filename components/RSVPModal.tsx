@@ -257,8 +257,8 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
                                             {t.inviteSubtitle}
                                         </p>
 
-                                        {/* Hidden ticket for generation */}
-                                        <div className="hidden">
+                                        {/* Hidden ticket for generation - positioned off-screen to allow html2canvas access */}
+                                        <div style={{ position: "absolute", left: "-9999px", top: 0 }}>
                                             <InvitationTicket
                                                 ref={ticketRef}
                                                 guestName={rsvp.fullName}
