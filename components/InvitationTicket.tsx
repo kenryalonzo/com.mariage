@@ -32,11 +32,11 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
             });
 
             QRCode.toDataURL(qrData, {
-                width: 200,
-                margin: 1,
+                width: 250,
+                margin: 2,
                 color: {
-                    dark: "#131C2E", // Royal blue
-                    light: "#FFFFFF",
+                    dark: "#0f172a", // Dark Blue for QR dots
+                    light: "#ffffff", // White background
                 },
             })
                 .then(setQrCodeUrl)
@@ -48,10 +48,15 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
                 if (!ticketRef.current) return;
 
                 try {
+                    // Small delay to ensure rendering is stable and images are loaded
+                    await new Promise(resolve => setTimeout(resolve, 500));
+
                     const canvas = await html2canvas(ticketRef.current, {
                         scale: 2,
-                        backgroundColor: "#FFFFFF",
+                        backgroundColor: "#0f172a", // Main background color
                         logging: false,
+                        useCORS: true, // Crucial for loading images (QR code)
+                        allowTaint: true,
                     } as any);
 
                     const link = document.createElement("a");
@@ -70,111 +75,102 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
         return (
             <div
                 ref={ticketRef}
-                className="w-[800px] h-[1000px] bg-white relative overflow-hidden font-sans"
+                className="w-[800px] h-[1000px] relative overflow-hidden font-sans"
+                style={{ backgroundColor: "#0f172a" }} // Royal Navy Blue Background
             >
-                {/* Background Pattern */}
-                <div className="absolute inset-0 opacity-5">
-                    <div className="absolute top-0 left-0 w-full h-full" style={{
-                        backgroundImage: `radial-gradient(circle at 25% 25%, #d4a017 2px, transparent 2px),
-                                        radial-gradient(circle at 75% 75%, #d4a017 2px, transparent 2px)`,
-                        backgroundSize: "50px 50px",
-                    }} />
-                </div>
+                {/* Decorative Gold Frame Border */}
+                <div className="absolute inset-4 z-0" style={{ border: "2px solid #d4a017", opacity: 0.3 }} />
+                <div className="absolute inset-6 z-0" style={{ border: "1px solid #d4a017", opacity: 0.1 }} />
 
-                {/* Top Border */}
-                <div className="absolute top-0 left-0 right-0 h-2" style={{ backgroundColor: "#131C2E" }} />
+                {/* Top Ornamental Element (Simple Div) */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-2 bg-[#d4a017]" />
 
-                {/* Content */}
-                <div className="relative z-10 flex flex-col items-center justify-between h-full p-12">
-                    {/* Header */}
-                    <div className="text-center">
-                        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full mb-6" style={{ border: "2px solid #d4a017", backgroundColor: "rgba(19, 28, 46, 0.05)" }}>
-                            <svg className="w-10 h-10" style={{ color: "#d4a017" }} fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" />
-                            </svg>
+                {/* Content Container */}
+                <div className="relative z-10 flex flex-col items-center justify-between h-full p-16">
+
+                    {/* Header Section */}
+                    <div className="text-center w-full">
+                        <div className="mb-4 text-[#d4a017] tracking-[0.4em] text-sm uppercase font-semibold">
+                            Save The Date
                         </div>
 
-                        <h1 className="font-serif text-5xl font-bold mb-2" style={{ color: "#131C2E" }}>
+                        <h1 className="font-serif text-6xl font-bold mb-4 text-white">
                             M & J
                         </h1>
-                        <p className="text-sm font-bold uppercase tracking-[0.3em] mb-8" style={{ color: "#d4a017" }}>
-                            Royal Wedding
-                        </p>
 
-                        <div className="max-w-md mx-auto mb-8">
-                            <h2 className="font-serif text-3xl mb-4" style={{ color: "#131C2E" }}>
+                        <div className="h-px w-24 bg-[#d4a017] mx-auto mb-6" />
+
+                        <div className="max-w-md mx-auto">
+                            <h2 className="font-serif text-3xl mb-3 text-[#f8fafc]">
                                 Un vase d'honneur
                             </h2>
-                            <p className="text-2xl italic font-[family-name:var(--font-script)]" style={{ color: "#d4a017" }}>
+                            <p className="text-3xl italic font-[family-name:var(--font-script)] text-[#d4a017]">
                                 pour ta gloire
                             </p>
                         </div>
                     </div>
 
-                    {/* Guest Info */}
-                    <div className="w-full max-w-md">
-                        <div className="rounded-3xl p-8" style={{ backgroundColor: "#fafafa", border: "1px solid #e0c870" }}>
-                            <div className="text-center mb-6">
-                                <p className="text-xs uppercase tracking-[0.2em] mb-2" style={{ color: "#666666" }}>
-                                    {guestText}
+                    {/* Main Ticket Info Card */}
+                    <div className="w-full max-w-lg mt-8" style={{ backgroundColor: "#1e293b", border: "1px solid #d4a017" }}>
+                        <div className="p-8 text-center">
+                            {/* Guest Name */}
+                            <p className="text-xs uppercase tracking-[0.2em] mb-3 text-[#94a3b8]">
+                                {guestText}
+                            </p>
+                            <h3 className="font-serif text-4xl text-white mb-2">
+                                {guestName}
+                            </h3>
+                            {guestCount > 1 && (
+                                <p className="text-sm font-semibold text-[#d4a017]">
+                                    + {guestCount - 1} {guestText.toLowerCase()}
                                 </p>
-                                <h3 className="font-serif text-3xl font-bold" style={{ color: "#131C2E" }}>
-                                    {guestName}
-                                </h3>
-                                {guestCount > 1 && (
-                                    <p className="text-sm mt-2 font-semibold" style={{ color: "#d4a017" }}>
-                                        + {guestCount - 1} {guestText.toLowerCase()}
-                                    </p>
-                                )}
-                            </div>
+                            )}
 
-                            <div className="pt-6 space-y-3" style={{ borderTop: "1px solid #e0c870" }}>
-                                <div className="flex items-center gap-3">
-                                    <svg className="w-5 h-5" style={{ color: "#d4a017" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                    <p className="text-sm font-semibold" style={{ color: "#131C2E" }}>
-                                        {dateText}
-                                    </p>
+                            {/* Divider */}
+                            <div className="my-6 border-t border-[#d4a017] opacity-30" />
+
+                            {/* Date & Location */}
+                            <div className="space-y-4">
+                                <div className="flex flex-col items-center gap-1">
+                                    <span className="text-[#d4a017] uppercase text-xs tracking-wider font-semibold">Date</span>
+                                    <span className="text-lg text-[#f1f5f9]">{dateText}</span>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <svg className="w-5 h-5" style={{ color: "#d4a017" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    </svg>
-                                    <p className="text-sm" style={{ color: "#333333" }}>
+                                <div className="flex flex-col items-center gap-1">
+                                    <span className="text-[#d4a017] uppercase text-xs tracking-wider font-semibold">Lieu / Venue</span>
+                                    <span className="text-lg text-[#f1f5f9]">
                                         {lang === "fr" ? "Lieu à confirmer" : lang === "de" ? "Ort wird bestätigt" : "Venue TBC"}
-                                    </p>
+                                    </span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {/* QR Code */}
-                    <div className="text-center">
-                        {qrCodeUrl && (
-                            <div className="inline-block p-4 bg-white rounded-2xl" style={{ border: "2px solid #e0c870" }}>
-                                <img src={qrCodeUrl} alt="QR Code" className="w-40 h-40" />
-                            </div>
-                        )}
-                        <p className="text-xs mt-4 uppercase tracking-[0.2em]" style={{ color: "#666666" }}>
-                            {lang === "fr" ? "Présentez ce code à l'entrée" : lang === "de" ? "Zeigen Sie diesen Code am Eingang" : "Present this code at entrance"}
-                        </p>
-                    </div>
+                    {/* Footer Section with QR */}
+                    <div className="w-full flex flex-col items-center mt-12 gap-8">
+                        {/* QR Code Container */}
+                        <div className="p-3 bg-white shadow-2xl" style={{ border: "4px solid #d4a017" }}>
+                            {qrCodeUrl ? (
+                                /* eslint-disable-next-line @next/next/no-img-element */
+                                <img src={qrCodeUrl} alt="Invitation QR Code" className="w-32 h-32 block" />
+                            ) : (
+                                <div className="w-32 h-32 bg-gray-200 animate-pulse" />
+                            )}
+                        </div>
 
-                    {/* Footer */}
-                    <div className="text-center">
-                        <p className="text-xs italic" style={{ color: "#999999" }}>
-                            "Si donc quelqu'un se conserve pur... il sera un vase d'honneur"
-                        </p>
-                        <p className="text-xs font-bold mt-1" style={{ color: "#d4a017" }}>
-                            2 Timothée 2:21
-                        </p>
+                        {/* Verse */}
+                        <div className="text-center">
+                            <p className="text-sm italic text-[#94a3b8] mb-1">
+                                "Si donc quelqu'un se conserve pur... il sera un vase d'honneur"
+                            </p>
+                            <p className="text-xs font-bold text-[#d4a017] uppercase tracking-widest">
+                                2 Timothée 2:21
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                {/* Bottom Border */}
-                <div className="absolute bottom-0 left-0 right-0 h-2" style={{ backgroundColor: "#131C2E" }} />
+                {/* Bottom Ornamental Element */}
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-2 bg-[#d4a017]" />
             </div>
         );
     }
