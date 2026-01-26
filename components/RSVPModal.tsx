@@ -4,8 +4,9 @@ import { X, Send, Download } from "lucide-react";
 import { translations, Lang } from "@/lib/translations";
 import { useState, useRef } from "react";
 import { submitRSVP } from "@/app/actions";
-import InvitationTicket from "./InvitationTicket";
+import InvitationTicket from "@/components/InvitationTicket";
 
+// Component for RSVP modal popup
 function classNames(...values: Array<string | false | null | undefined>) {
     return values.filter(Boolean).join(" ");
 }
