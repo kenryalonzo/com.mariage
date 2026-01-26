@@ -1,5 +1,5 @@
 
-import { Send } from "lucide-react";
+import { Gem, Menu } from "lucide-react";
 import { translations, Lang } from "@/lib/translations";
 
 function classNames(...values: Array<string | false | null | undefined>) {
@@ -16,76 +16,74 @@ export default function Header({ lang, setLang }: HeaderProps) {
 
     const sections = [
         { id: "accueil", label: t.nav.home },
-        { id: "date", label: t.nav.saveTheDate },
         { id: "histoire", label: t.nav.story },
-        { id: "infos", label: t.nav.info },
+        { id: "infos", label: "Venue" }, // Using "Venue" for now to match mock or t.nav.info
         { id: "rsvp", label: t.nav.rsvp },
-        { id: "galerie", label: t.nav.gallery },
-        { id: "remerciements", label: t.nav.thanks },
     ];
 
     return (
-        <header className="fixed top-0 z-50 w-full border-b border-[color:var(--brand-gold-soft)] bg-white/80 backdrop-blur">
-            <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-                <a
-                    href="#accueil"
-                    className="flex items-baseline gap-2 font-serif text-lg tracking-tight text-[color:var(--brand-royal)]"
-                >
-                    <span className="text-[color:var(--brand-gold)]">✦</span>
-                    <span>{t.coupleName}</span>
-                </a>
+        <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-[color:var(--brand-royal)]/30 backdrop-blur-md transition-all">
+            <div className="mx-auto flex h-24 w-full max-w-7xl items-center justify-between px-6 lg:px-12">
+                {/* Logo */}
+                <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--brand-gold)] bg-[color:var(--brand-royal)]/50 text-[color:var(--brand-gold)]">
+                        <Gem className="h-5 w-5" />
+                    </div>
+                    <div className="flex flex-col">
+                        <h2 className="font-serif text-2xl font-bold leading-none tracking-wider text-white">
+                            M & J
+                        </h2>
+                        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[color:var(--brand-gold)]">
+                            Royal Wedding
+                        </span>
+                    </div>
+                </div>
 
-                <nav className="hidden items-center gap-5 text-sm text-[color:var(--brand-royal-ink)] md:flex">
+                {/* Desktop Menu */}
+                <div className="hidden flex-1 justify-center gap-10 md:flex">
                     {sections.map((s) => (
-                        <a
-                            key={s.id}
-                            href={`#${s.id}`}
-                            className="transition-colors hover:text-[color:var(--brand-royal)]"
-                        >
-                            {s.label}
+                        <a key={s.id} href={`#${s.id}`} className="group relative py-2">
+                            <span className="font-sans text-sm font-medium uppercase tracking-widest text-white transition-colors group-hover:text-[color:var(--brand-gold)]">
+                                {s.label}
+                            </span>
+                            <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-[color:var(--brand-gold)] transition-all duration-300 group-hover:w-full"></span>
                         </a>
                     ))}
-                </nav>
+                </div>
 
-                <div className="flex items-center gap-3">
-                    <div className="flex items-center rounded-full border border-[color:var(--brand-gold-soft)] bg-white px-1 py-1">
+                {/* Language / Actions */}
+                <div className="flex items-center gap-4">
+                    <div className="hidden rounded-full border border-white/10 bg-white/5 p-1 sm:flex">
                         <button
-                            type="button"
-                            onClick={() => setLang("fr")}
-                            className={classNames(
-                                "rounded-full px-3 py-1 text-sm transition-colors",
-                                lang === "fr"
-                                    ? "bg-[color:var(--brand-royal)] text-white"
-                                    : "text-[color:var(--brand-royal-ink)] hover:bg-[color:var(--brand-gold-soft)]",
-                            )}
-                            aria-label="Français"
-                        >
-                            🇫🇷
-                        </button>
-                        <button
-                            type="button"
                             onClick={() => setLang("en")}
                             className={classNames(
-                                "rounded-full px-3 py-1 text-sm transition-colors",
+                                "rounded-full px-3 py-1.5 text-xs font-bold transition-colors",
                                 lang === "en"
-                                    ? "bg-[color:var(--brand-royal)] text-white"
-                                    : "text-[color:var(--brand-royal-ink)] hover:bg-[color:var(--brand-gold-soft)]",
+                                    ? "bg-[color:var(--brand-gold)] text-[color:var(--brand-royal)] shadow-sm"
+                                    : "text-white hover:bg-white/10"
                             )}
-                            aria-label="English"
                         >
-                            🇬🇧
+                            EN
+                        </button>
+                        <button
+                            onClick={() => setLang("fr")}
+                            className={classNames(
+                                "rounded-full px-3 py-1.5 text-xs font-bold transition-colors",
+                                lang === "fr"
+                                    ? "bg-[color:var(--brand-gold)] text-[color:var(--brand-royal)] shadow-sm"
+                                    : "text-white hover:bg-white/10"
+                            )}
+                        >
+                            FR
                         </button>
                     </div>
 
-                    <a
-                        href="#rsvp"
-                        className="hidden items-center gap-2 rounded-full bg-[color:var(--brand-royal)] px-4 py-2 text-sm font-medium text-white shadow-sm transition-transform hover:scale-[1.01] md:flex"
-                    >
-                        <Send className="h-4 w-4" />
-                        {t.nav.rsvp}
-                    </a>
+                    {/* Mobile Menu Trigger */}
+                    <button className="text-white md:hidden">
+                        <Menu className="h-8 w-8" />
+                    </button>
                 </div>
             </div>
-        </header>
+        </nav>
     );
 }

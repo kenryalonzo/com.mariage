@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
 
 export function useCountdown(targetDate: Date) {
-    const [now, setNow] = useState(() => Date.now());
+    const [now, setNow] = useState<number | null>(null);
 
     useEffect(() => {
+        setNow(Date.now());
         const id = window.setInterval(() => setNow(Date.now()), 1000);
         return () => window.clearInterval(id);
     }, []);
+
+    if (now === null) {
+        return { days: 0, hours: 0, minutes: 0, seconds: 0, done: false };
+    }
 
     const diffMs = Math.max(0, targetDate.getTime() - now);
     const totalSeconds = Math.floor(diffMs / 1000);

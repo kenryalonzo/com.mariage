@@ -51,11 +51,14 @@
   color-scheme: light;
   --radius: 0.625rem;
 
-  --brand-royal: #0f2b6a;
+  /* Desaturated "Luxury" Blue (Darker, less saturated than original #0f2b6a) */
+  --brand-royal: #131C2E; 
+  /* Original Gold: #d4a017 */
   --brand-gold: #d4a017;
   --brand-white: #ffffff;
   --brand-ink: #0b1224;
   --brand-royal-ink: #081a41;
+  
   --brand-gold-soft: color-mix(in oklab, var(--brand-gold), white 70%);
 
   --background: oklch(1 0 0);
@@ -90,6 +93,15 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
 }
+
+@utility bg-gradient-gold {
+  background: linear-gradient(135deg, #F9D976 0%, #D4A017 100%);
+}
+
+@utility text-gold {
+    color: var(--brand-gold);
+}
+
 
 .dark {
   color-scheme: dark;

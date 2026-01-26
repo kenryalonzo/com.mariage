@@ -1,4 +1,4 @@
-import { CalendarDays, MapPin, Send } from "lucide-react";
+import { ArrowRight, ChevronDown, Church, Map } from "lucide-react";
 import { translations, Lang } from "@/lib/translations";
 import { useCountdown, formatTwoDigits } from "@/hooks/useCountdown";
 import { useMemo } from "react";
@@ -14,71 +14,106 @@ export default function Hero({ lang }: HeroProps) {
     const weddingDate = useMemo(() => new Date(WEDDING_DATE_ISO), []);
     const countdown = useCountdown(weddingDate);
 
+    const stats = [
+        { value: countdown.days, label: t.days },
+        { value: countdown.hours, label: t.hours },
+        { value: countdown.minutes, label: t.minutes },
+        { value: countdown.seconds, label: t.seconds },
+    ];
+
     return (
-        <section
-            id="accueil"
-            className="relative overflow-hidden bg-[color:var(--brand-royal)]"
-        >
-            <div className="absolute inset-0 bg-[url('/vase-dore.jpg')] bg-cover bg-center opacity-25" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/35 to-[color:var(--brand-royal)]" />
+        <section className="relative flex h-screen w-full flex-col">
+            {/* Background Layer */}
+            <div className="absolute inset-0 z-0">
+                {/* Light Overlay for Readability */}
+                <div className="absolute inset-0 bg-[color:var(--brand-royal)]/30 z-10"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40 z-20"></div>
+                {/* Hero Image */}
+                <img
+                    alt="Golden vase texture background"
+                    className="h-full w-full object-cover object-center"
+                    src="/vase-dore.png"
+                />
+            </div>
 
-            <div className="relative mx-auto flex min-h-[92vh] w-full max-w-6xl flex-col justify-center px-4 py-16 sm:px-6">
-                <div className="max-w-2xl animate-in fade-in slide-in-from-bottom-2 duration-700">
-                    <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium tracking-wide text-white/90">
-                        <CalendarDays className="h-4 w-4 text-[color:var(--brand-gold)]" />
-                        {t.dateLabel}
-                    </p>
-                    <h1 className="font-serif text-4xl leading-tight tracking-tight text-white sm:text-5xl">
-                        {t.heroTitle}
-                    </h1>
-                    <p className="mt-5 max-w-xl font-[var(--font-script)] text-2xl leading-relaxed text-white/90 sm:text-3xl">
-                        {t.verse}
-                    </p>
+            {/* Hero Content Section */}
+            <div className="relative z-30 flex flex-1 flex-col items-center justify-center px-4 py-12 text-center">
+                <div className="flex max-w-4xl animate-in fade-in slide-in-from-bottom-4 duration-1000 flex-col items-center gap-4 lg:gap-5">
+                    {/* Decorative Top Icon */}
+                    <Church className="h-7 w-7 text-[color:var(--brand-gold)] opacity-80" />
 
-                    <div className="mt-10 grid max-w-xl grid-cols-4 gap-3 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm">
-                        <div className="text-center">
-                            <p className="text-3xl font-semibold text-white">
-                                {formatTwoDigits(countdown.days)}
+                    {/* Text Block with Glassmorphism */}
+                    <div className="space-y-3 rounded-2xl bg-[color:var(--brand-royal)]/15 backdrop-blur-md px-6 py-6 border border-white/10">
+                        <h1 className="font-serif text-4xl font-medium leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                            {t.heroTitle.split(" ").slice(0, 3).join(" ")} <br />
+                            <span className="text-[color:var(--brand-gold)] italic">
+                                {t.heroTitle.split(" ").slice(3).join(" ")}
+                            </span>
+                        </h1>
+                        <div className="mx-auto max-w-2xl pb-1 pt-3">
+                            <p className="text-white/90 text-base md:text-lg font-[family-name:var(--font-script)] leading-relaxed">
+                                &quot;{t.verse.split("(")[0].trim()}&quot;
                             </p>
-                            <p className="mt-1 text-xs text-white/80">{t.days}</p>
-                        </div>
-                        <div className="text-center">
-                            <p className="text-3xl font-semibold text-white">
-                                {formatTwoDigits(countdown.hours)}
-                            </p>
-                            <p className="mt-1 text-xs text-white/80">{t.hours}</p>
-                        </div>
-                        <div className="text-center">
-                            <p className="text-3xl font-semibold text-white">
-                                {formatTwoDigits(countdown.minutes)}
-                            </p>
-                            <p className="mt-1 text-xs text-white/80">{t.minutes}</p>
-                        </div>
-                        <div className="text-center">
-                            <p className="text-3xl font-semibold text-white">
-                                {formatTwoDigits(countdown.seconds)}
-                            </p>
-                            <p className="mt-1 text-xs text-white/80">{t.seconds}</p>
+                            <div className="mt-2 flex items-center justify-center gap-2">
+                                <span className="h-px w-6 bg-[color:var(--brand-gold)]/50"></span>
+                                <p className="text-[color:var(--brand-gold)] font-bold text-[10px] tracking-[0.2em] uppercase font-[family-name:var(--font-body)]">
+                                    2 Timothée 2:21
+                                </p>
+                                <span className="h-px w-6 bg-[color:var(--brand-gold)]/50"></span>
+                            </div>
                         </div>
                     </div>
 
-                    <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                    {/* Countdown Timer */}
+                    <div className="mt-3 w-full max-w-2xl">
+                        <div className="flex flex-wrap justify-center gap-3 md:gap-4">
+                            {stats.map((stat, i) => (
+                                <div key={stat.label} className="group flex flex-col items-center">
+                                    <div className="relative flex h-16 w-14 items-center justify-center overflow-hidden rounded-lg border border-white/20 bg-[color:var(--brand-royal)]/25 backdrop-blur-md transition-all duration-500 hover:border-[color:var(--brand-gold)] hover:shadow-[0_0_15px_rgba(212,160,23,0.4)] md:h-20 md:w-16">
+                                        <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-gold"></div>
+                                        <span className="font-serif text-2xl font-bold text-white md:text-3xl">
+                                            {formatTwoDigits(stat.value)}
+                                        </span>
+                                    </div>
+                                    <div className="mt-2 rounded-full border border-white/20 bg-[color:var(--brand-royal)]/20 px-2 py-0.5 backdrop-blur-md">
+                                        <span className="text-white text-[9px] md:text-[10px] font-bold tracking-[0.15em] uppercase font-[family-name:var(--font-body)]">
+                                            {stat.label}
+                                        </span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* CTA Actions */}
+                    <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row">
                         <a
                             href="#rsvp"
-                            className="inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--brand-gold)] px-6 py-3 text-sm font-semibold text-[color:var(--brand-royal-ink)] shadow-sm transition-transform hover:scale-[1.01]"
+                            className="group relative overflow-hidden rounded-xl bg-gradient-gold px-8 py-3 font-sans text-xs font-bold uppercase tracking-widest text-[color:var(--brand-royal)] shadow-[0_0_15px_rgba(212,160,23,0.4)] transition-all hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(212,160,23,0.6)]"
                         >
-                            <Send className="h-4 w-4" />
-                            {t.confirm}
+                            <span className="relative z-10 flex items-center gap-2">
+                                RSVP Online
+                                <ArrowRight className="h-4 w-4" />
+                            </span>
+                            <div className="absolute inset-0 translate-y-full bg-white/20 transition-transform duration-300 group-hover:translate-y-0"></div>
                         </a>
                         <a
                             href="#infos"
-                            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+                            className="flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-sans text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white/10"
                         >
-                            <MapPin className="h-4 w-4 text-[color:var(--brand-gold)]" />
-                            {t.infoTitle}
+                            <Map className="h-4 w-4" />
+                            View Venue
                         </a>
                     </div>
                 </div>
+            </div>
+
+            {/* Scroll Down Indicator */}
+            <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 opacity-60 animate-bounce">
+                <span className="text-[9px] uppercase tracking-widest text-white">
+                    Scroll Down
+                </span>
+                <ChevronDown className="h-5 w-5 text-white" />
             </div>
         </section>
     );

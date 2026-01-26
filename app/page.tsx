@@ -21,7 +21,7 @@ export default function Home() {
     <div className="min-h-screen bg-[color:var(--brand-white)] text-[color:var(--brand-ink)]">
       <Header lang={lang} setLang={setLang} />
 
-      <main className="pt-16">
+      <main>
         <Hero lang={lang} />
         <SaveTheDate lang={lang} />
         <Story lang={lang} />

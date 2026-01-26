@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Great_Vibes, Inter, Playfair_Display } from "next/font/google";
+import { Geist_Mono, Great_Vibes, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const fontBody = Inter({ variable: "--font-body", subsets: ["latin"] });
+const fontBody = Plus_Jakarta_Sans({ variable: "--font-body", subsets: ["latin"] });
 const fontDisplay = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin"],
