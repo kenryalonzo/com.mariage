@@ -21,7 +21,7 @@ export default function Home() {
   const openRSVP = () => setIsRSVPModalOpen(true);
 
   return (
-    <div className="min-h-screen bg-[color:var(--brand-white)] text-[color:var(--brand-ink)]">
+    <div className="min-h-screen bg-gradient-to-b from-[color:var(--brand-white)] via-[color:var(--brand-gold-soft)]/15 to-[color:var(--brand-white)] text-[color:var(--brand-ink)]">
       <Header lang={lang} setLang={setLang} onOpenRSVP={openRSVP} />
 
       <main>

@@ -1,24 +1,32 @@
 export const siteConfig = {
   wedding: {
-    /** ISO 8601 with timezone */
-    dateIso: "2026-08-30T14:00:00+01:00",
+    /** ISO 8601 with timezone (Germany, Delmenhorst) */
+    dateIso: "2026-05-02T14:00:00+02:00",
     /** Used in QR codes / tickets */
-    eventName: "Mariage",
+    eventName: "Mariage de Cedric & Karelle",
   },
   couple: {
-    initials: "M & J",
-    displayName: "Nom & Nom",
+    initials: "C & K",
+    displayName: "Cedric & Karelle",
   },
   locations: {
     ceremony: {
-      mapsUrl: "https://maps.google.com",
-      label: "Lieu à confirmer",
+      mapsUrl:
+        "https://www.google.com/maps?q=Rathausplatz+2,+27749+Delmenhorst&hl=fr",
+      embedUrl:
+        "https://www.google.com/maps?q=Rathausplatz+2,+27749+Delmenhorst&output=embed",
+      label: "Rathausplatz 2, 27749 Delmenhorst",
     },
     reception: {
-      mapsUrl: "https://maps.google.com",
-      label: "Lieu à confirmer",
+      mapsUrl:
+        "https://www.google.com/maps?q=Rathausplatz+2,+27749+Delmenhorst&hl=fr",
+      embedUrl:
+        "https://www.google.com/maps?q=Rathausplatz+2,+27749+Delmenhorst&output=embed",
+      label: "Rathausplatz 2, 27749 Delmenhorst",
     },
   },
+  gifts: {
+    bankIban: "DE34 2905 0101 0083 4930 49",
+    paypalEmail: "Kamsicedric@gmail.com",
+  },
 } as const;
-
-

@@ -73,10 +73,10 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
 
         const dateText =
             lang === "fr"
-                ? "30 Août 2026 • 14h00"
+                ? "2 Mai 2026 • 14h00"
                 : lang === "de"
-                    ? "30. August 2026 • 14:00 Uhr"
-                    : "August 30, 2026 • 2:00 PM";
+                    ? "2. Mai 2026 • 14:00 Uhr"
+                    : "May 2, 2026 • 2:00 PM";
         const guestText = t.ticketGuestLabel;
         const venueText = siteConfig.locations.ceremony.label === "Lieu à confirmer" ? t.ticketVenueTbc : siteConfig.locations.ceremony.label;
 
