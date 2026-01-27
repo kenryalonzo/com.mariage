@@ -26,8 +26,8 @@ export default function Hero({ lang, onOpenRSVP }: HeroProps) {
             {/* Background Layer */}
             <div className="absolute inset-0 z-0">
                 {/* Light Overlay for Readability */}
-                <div className="absolute inset-0 bg-[color:var(--brand-royal)]/10 z-10"></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20 z-20"></div>
+                <div className="absolute inset-0 bg-transparent z-10"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/10 z-20"></div>
                 {/* Hero Image */}
                 <img
                     alt="Golden vase texture background"
