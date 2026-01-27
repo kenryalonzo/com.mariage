@@ -52,15 +52,15 @@ export default function Hero({ lang, onOpenRSVP }: HeroProps) {
                             </span>
                         </h1>
                         <div className="mx-auto max-w-2xl pb-1 pt-3">
-                            <p className="text-[color:var(--brand-gold)] text-2xl md:text-3xl font-[family-name:var(--font-script)] leading-[1.6] tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+                            <p className="text-white text-2xl md:text-3xl font-[family-name:var(--font-script)] leading-[1.6] tracking-wide drop-shadow-[0_3px_8px_rgba(0,0,0,0.8),0_0_0_2px_rgba(0,0,0,0.3)]">
                                 &quot;{t.verse.split("(")[0].trim()}&quot;
                             </p>
                             <div className="mt-3 flex items-center justify-center gap-2">
-                                <span className="h-px w-6 bg-[color:var(--brand-gold)]/50"></span>
-                                <p className="text-[color:var(--brand-gold)] font-bold text-xs tracking-[0.2em] uppercase font-[family-name:var(--font-body)]">
+                                <span className="h-px w-6 bg-white/60"></span>
+                                <p className="text-white font-bold text-xs tracking-[0.2em] uppercase font-[family-name:var(--font-body)] drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
                                     2 Timothée 2:21
                                 </p>
-                                <span className="h-px w-6 bg-[color:var(--brand-gold)]/50"></span>
+                                <span className="h-px w-6 bg-white/60"></span>
                             </div>
                         </div>
                     </div>
