@@ -3,17 +3,16 @@ import { Send } from "lucide-react";
 import { translations, Lang } from "@/lib/translations";
 import { useCountdown, formatTwoDigits } from "@/hooks/useCountdown";
 import { useMemo } from "react";
+import { siteConfig } from "@/lib/siteConfig";
 
 interface SaveTheDateProps {
     lang: Lang;
     onOpenRSVP: () => void;
 }
 
-const WEDDING_DATE_ISO = "2026-08-30T14:00:00+01:00";
-
 export default function SaveTheDate({ lang, onOpenRSVP }: SaveTheDateProps) {
     const t = translations[lang];
-    const weddingDate = useMemo(() => new Date(WEDDING_DATE_ISO), []);
+    const weddingDate = useMemo(() => new Date(siteConfig.wedding.dateIso), []);
     const countdown = useCountdown(weddingDate);
 
     return (

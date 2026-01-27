@@ -2,7 +2,7 @@
 
 import { X, Send, Download } from "lucide-react";
 import { translations, Lang } from "@/lib/translations";
-import { useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { submitRSVP } from "@/app/actions";
 import InvitationTicket from "@/components/InvitationTicket";
 
@@ -32,9 +32,22 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
     });
     const [rsvpSubmitted, setRsvpSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") onClose();
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    }, [isOpen, onClose]);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (isSubmitting) return;
+
+        setErrorMessage(null);
         setIsSubmitting(true);
 
         const formData = new FormData();
@@ -42,9 +55,15 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
             formData.append(key, String(value));
         });
 
-        await submitRSVP(formData);
+        const result = await submitRSVP(formData);
 
         setIsSubmitting(false);
+
+        if (!result.success) {
+            setErrorMessage(t.rsvpErrorGeneric);
+            return;
+        }
+
         setRsvpSubmitted(true);
     };
 
@@ -70,6 +89,7 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
                 <button
                     onClick={onClose}
                     className="absolute right-4 top-4 z-20 rounded-full bg-white/80 p-2 text-[color:var(--brand-royal)] transition-colors hover:bg-white"
+                    aria-label={t.rsvpClose}
                 >
                     <X className="h-5 w-5" />
                 </button>
@@ -89,6 +109,11 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
 
                             {/* Form */}
                             <form onSubmit={handleSubmit} className="grid gap-4">
+                                {errorMessage && (
+                                    <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                                        {errorMessage}
+                                    </div>
+                                )}
                                 <label className="grid gap-2">
                                     <span className="text-sm font-semibold text-[color:var(--brand-royal)]">
                                         {t.fullName}
@@ -100,7 +125,7 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
                                         }
                                         required
                                         className="h-11 rounded-xl border border-[color:var(--brand-gold-soft)] bg-white px-4 text-sm text-[color:var(--brand-ink)] outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-[color:var(--brand-gold)]"
-                                        placeholder="Ex. Marie Dupont"
+                                        placeholder={t.rsvpNamePlaceholder}
                                     />
                                 </label>
 
@@ -167,9 +192,9 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
                                             }
                                             className="h-11 rounded-xl border border-[color:var(--brand-gold-soft)] bg-white px-4 text-sm text-[color:var(--brand-ink)] outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-[color:var(--brand-gold)]"
                                         >
-                                            <option value="standard">Standard</option>
-                                            <option value="vegetarien">Végétarien</option>
-                                            <option value="halal">Halal</option>
+                                            <option value="standard">{t.mealStandard}</option>
+                                            <option value="vegetarien">{t.mealVegetarian}</option>
+                                            <option value="halal">{t.mealHalal}</option>
                                         </select>
                                     </label>
                                 </div>
@@ -184,7 +209,7 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
                                             setRsvp((s) => ({ ...s, allergies: e.target.value }))
                                         }
                                         className="h-11 rounded-xl border border-[color:var(--brand-gold-soft)] bg-white px-4 text-sm text-[color:var(--brand-ink)] outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-[color:var(--brand-gold)]"
-                                        placeholder="Ex. arachides, gluten…"
+                                        placeholder={t.rsvpAllergiesPlaceholder}
                                     />
                                 </label>
 
@@ -199,7 +224,7 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
                                         }
                                         rows={3}
                                         className="rounded-xl border border-[color:var(--brand-gold-soft)] bg-white px-4 py-3 text-sm text-[color:var(--brand-ink)] outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-[color:var(--brand-gold)]"
-                                        placeholder="Un mot doux pour les mariés…"
+                                        placeholder={t.rsvpMessagePlaceholder}
                                     />
                                 </label>
 
@@ -229,7 +254,7 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
                                     )}
                                 >
                                     <Send className="h-4 w-4" />
-                                    {isSubmitting ? "Envoi..." : t.confirm}
+                                    {isSubmitting ? t.rsvpSubmitting : t.confirm}
                                 </button>
                             </form>
                         </>
@@ -244,10 +269,10 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
                                         </svg>
                                     </div>
                                     <h3 className="font-serif text-2xl sm:text-3xl text-[color:var(--brand-royal)] mb-2">
-                                        Merci {rsvp.fullName}!
+                                        {t.rsvpSuccessTitle.replace("{name}", rsvp.fullName)}
                                     </h3>
                                     <p className="text-[color:var(--brand-royal-ink)]/80">
-                                        Votre RSVP a été enregistré avec succès.
+                                        {t.rsvpSuccessMessage}
                                     </p>
                                 </div>
 
@@ -272,7 +297,7 @@ export default function RSVPModal({ lang, isOpen, onClose }: RSVPModalProps) {
                                             className="inline-flex items-center gap-2 rounded-full bg-[color:var(--brand-royal)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-transform hover:scale-[1.01]"
                                         >
                                             <Download className="h-4 w-4" />
-                                            Télécharger mon billet
+                                            {t.rsvpDownloadTicket}
                                         </button>
                                     </div>
                                 )}

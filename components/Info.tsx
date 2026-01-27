@@ -1,6 +1,7 @@
 
 import { MapPin, Utensils } from "lucide-react";
 import { translations, Lang } from "@/lib/translations";
+import { siteConfig } from "@/lib/siteConfig";
 
 interface InfoProps {
     lang: Lang;
@@ -18,8 +19,7 @@ export default function Info({ lang }: InfoProps) {
                             {t.infoTitle}
                         </h2>
                         <p className="mt-3 max-w-2xl text-base leading-relaxed text-[color:var(--brand-royal-ink)]/80">
-                            Adresse, itinéraire, parking, dress code… tout est là pour que
-                            votre arrivée soit simple et agréable.
+                            {t.infoIntro}
                         </p>
                     </div>
                 </div>
@@ -33,16 +33,16 @@ export default function Info({ lang }: InfoProps) {
                             <MapPin className="h-5 w-5 text-[color:var(--brand-gold)]" />
                         </div>
                         <p className="mt-3 text-sm leading-relaxed text-[color:var(--brand-royal-ink)]/80">
-                            Lieu à compléter (ex. Église / Salle) · Ville
+                            {t.infoVenuePlaceholder}
                         </p>
                         <a
-                            href="https://maps.google.com"
+                            href={siteConfig.locations.ceremony.mapsUrl}
                             target="_blank"
                             rel="noreferrer"
                             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[color:var(--brand-royal)] hover:underline"
                         >
                             <MapPin className="h-4 w-4 text-[color:var(--brand-gold)]" />
-                            Ouvrir dans Maps
+                            {t.infoOpenMaps}
                         </a>
                         <div className="mt-6 rounded-2xl bg-[color:var(--brand-gold-soft)] p-4 text-sm text-[color:var(--brand-royal-ink)]">
                             {t.parking}
@@ -57,16 +57,16 @@ export default function Info({ lang }: InfoProps) {
                             <MapPin className="h-5 w-5 text-[color:var(--brand-gold)]" />
                         </div>
                         <p className="mt-3 text-sm leading-relaxed text-[color:var(--brand-royal-ink)]/80">
-                            Lieu à compléter (ex. Salle de réception) · Ville
+                            {t.infoReceptionPlaceholder}
                         </p>
                         <a
-                            href="https://maps.google.com"
+                            href={siteConfig.locations.reception.mapsUrl}
                             target="_blank"
                             rel="noreferrer"
                             className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[color:var(--brand-royal)] hover:underline"
                         >
                             <MapPin className="h-4 w-4 text-[color:var(--brand-gold)]" />
-                            Ouvrir dans Maps
+                            {t.infoOpenMaps}
                         </a>
 
                         <div className="mt-6 rounded-2xl border border-[color:var(--brand-gold-soft)] bg-white p-4">

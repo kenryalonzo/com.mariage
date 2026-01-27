@@ -2,17 +2,16 @@ import { ArrowRight, ChevronDown, Church, Map } from "lucide-react";
 import { translations, Lang } from "@/lib/translations";
 import { useCountdown, formatTwoDigits } from "@/hooks/useCountdown";
 import { useMemo } from "react";
+import { siteConfig } from "@/lib/siteConfig";
 
 interface HeroProps {
     lang: Lang;
     onOpenRSVP: () => void;
 }
 
-const WEDDING_DATE_ISO = "2026-08-30T14:00:00+01:00";
-
 export default function Hero({ lang, onOpenRSVP }: HeroProps) {
     const t = translations[lang];
-    const weddingDate = useMemo(() => new Date(WEDDING_DATE_ISO), []);
+    const weddingDate = useMemo(() => new Date(siteConfig.wedding.dateIso), []);
     const countdown = useCountdown(weddingDate);
 
     const stats = [
@@ -23,7 +22,7 @@ export default function Hero({ lang, onOpenRSVP }: HeroProps) {
     ];
 
     return (
-        <section className="relative flex h-screen w-full flex-col">
+        <section id="accueil" className="relative flex h-screen w-full flex-col">
             {/* Background Layer */}
             <div className="absolute inset-0 z-0">
                 {/* Light Overlay for Readability */}
@@ -94,7 +93,7 @@ export default function Hero({ lang, onOpenRSVP }: HeroProps) {
                             className="group relative overflow-hidden rounded-xl bg-gradient-gold px-8 py-3 font-sans text-xs font-bold uppercase tracking-widest text-[color:var(--brand-royal)] shadow-[0_0_15px_rgba(212,160,23,0.4)] transition-all hover:-translate-y-1 hover:shadow-[0_0_25px_rgba(212,160,23,0.6)]"
                         >
                             <span className="relative z-10 flex items-center gap-2">
-                                RSVP Online
+                                {t.heroCtaRsvp}
                                 <ArrowRight className="h-4 w-4" />
                             </span>
                             <div className="absolute inset-0 translate-y-full bg-white/20 transition-transform duration-300 group-hover:translate-y-0"></div>
@@ -104,7 +103,7 @@ export default function Hero({ lang, onOpenRSVP }: HeroProps) {
                             className="flex items-center gap-2 rounded-xl border border-white/30 px-6 py-3 font-sans text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-white/10"
                         >
                             <Map className="h-4 w-4" />
-                            View Venue
+                            {t.heroCtaVenue}
                         </a>
                     </div>
                 </div>
@@ -113,7 +112,7 @@ export default function Hero({ lang, onOpenRSVP }: HeroProps) {
             {/* Scroll Down Indicator */}
             <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 flex-col items-center gap-1 opacity-60 animate-bounce">
                 <span className="text-[9px] uppercase tracking-widest text-white">
-                    Scroll Down
+                    {t.heroScrollDown}
                 </span>
                 <ChevronDown className="h-5 w-5 text-white" />
             </div>

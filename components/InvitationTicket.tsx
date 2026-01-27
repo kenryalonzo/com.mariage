@@ -2,9 +2,10 @@
 
 // Component for generating the digital invitation ticket
 import { forwardRef, useImperativeHandle, useRef, useEffect, useState } from "react";
-import { Lang } from "@/lib/translations";
+import { Lang, translations } from "@/lib/translations";
 import html2canvas from "html2canvas";
 import QRCode from "qrcode";
+import { siteConfig } from "@/lib/siteConfig";
 
 interface InvitationTicketProps {
     guestName: string;
@@ -18,6 +19,7 @@ export interface InvitationTicketRef {
 
 const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
     ({ guestName, guestCount, lang }, ref) => {
+        const t = translations[lang];
         const ticketRef = useRef<HTMLDivElement>(null);
         const [qrCodeUrl, setQrCodeUrl] = useState("");
 
@@ -26,8 +28,8 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
             const qrData = JSON.stringify({
                 name: guestName,
                 guests: guestCount,
-                event: "Mariage M & J",
-                date: "2026-08-30T14:00:00",
+                event: `${siteConfig.wedding.eventName} ${siteConfig.couple.initials}`,
+                date: siteConfig.wedding.dateIso,
                 lang,
             });
 
@@ -69,8 +71,14 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
             },
         }));
 
-        const dateText = lang === "fr" ? "30 Août 2026 • 14h00" : lang === "de" ? "30. August 2026 • 14:00 Uhr" : "August 30, 2026 • 2:00 PM";
-        const guestText = lang === "fr" ? "Invité(s)" : lang === "de" ? "Gast/Gäste" : "Guest(s)";
+        const dateText =
+            lang === "fr"
+                ? "30 Août 2026 • 14h00"
+                : lang === "de"
+                    ? "30. August 2026 • 14:00 Uhr"
+                    : "August 30, 2026 • 2:00 PM";
+        const guestText = t.ticketGuestLabel;
+        const venueText = siteConfig.locations.ceremony.label === "Lieu à confirmer" ? t.ticketVenueTbc : siteConfig.locations.ceremony.label;
 
         return (
             <div
@@ -91,21 +99,21 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
                     {/* Header Section */}
                     <div className="text-center w-full">
                         <div className="mb-4 text-[#d4a017] tracking-[0.4em] text-sm uppercase font-semibold">
-                            Save The Date
+                            {t.ticketSaveTheDate}
                         </div>
 
                         <h1 className="font-serif text-6xl font-bold mb-4 text-white">
-                            M & J
+                            {siteConfig.couple.initials}
                         </h1>
 
                         <div className="h-px w-24 bg-[#d4a017] mx-auto mb-6" />
 
                         <div className="max-w-md mx-auto">
                             <h2 className="font-serif text-3xl mb-3 text-[#f8fafc]">
-                                Un vase d'honneur
+                                {t.ticketTaglineLine1}
                             </h2>
                             <p className="text-3xl italic font-[family-name:var(--font-script)] text-[#d4a017]">
-                                pour ta gloire
+                                {t.ticketTaglineLine2}
                             </p>
                         </div>
                     </div>
@@ -132,14 +140,16 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
                             {/* Date & Location */}
                             <div className="space-y-4">
                                 <div className="flex flex-col items-center gap-1">
-                                    <span className="text-[#d4a017] uppercase text-xs tracking-wider font-semibold">Date</span>
+                                    <span className="text-[#d4a017] uppercase text-xs tracking-wider font-semibold">
+                                        {t.ticketDateLabel}
+                                    </span>
                                     <span className="text-lg text-[#f1f5f9]">{dateText}</span>
                                 </div>
                                 <div className="flex flex-col items-center gap-1">
-                                    <span className="text-[#d4a017] uppercase text-xs tracking-wider font-semibold">Lieu / Venue</span>
-                                    <span className="text-lg text-[#f1f5f9]">
-                                        {lang === "fr" ? "Lieu à confirmer" : lang === "de" ? "Ort wird bestätigt" : "Venue TBC"}
+                                    <span className="text-[#d4a017] uppercase text-xs tracking-wider font-semibold">
+                                        {t.ticketVenueLabel}
                                     </span>
+                                    <span className="text-lg text-[#f1f5f9]">{venueText}</span>
                                 </div>
                             </div>
                         </div>
@@ -151,7 +161,7 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
                         <div className="p-3 bg-white shadow-2xl" style={{ border: "4px solid #d4a017" }}>
                             {qrCodeUrl ? (
                                 /* eslint-disable-next-line @next/next/no-img-element */
-                                <img src={qrCodeUrl} alt="Invitation QR Code" className="w-32 h-32 block" />
+                                <img src={qrCodeUrl} alt={t.ticketQrAlt} className="w-32 h-32 block" />
                             ) : (
                                 <div className="w-32 h-32 bg-gray-200 animate-pulse" />
                             )}
