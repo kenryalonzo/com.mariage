@@ -138,10 +138,10 @@ export default function Header({ lang, setLang, onOpenRSVP }: HeaderProps) {
             {isMobileMenuOpen && (
                 <div id="mobile-menu" className="md:hidden">
                     <div
-                        className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm"
+                        className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-md"
                         onClick={() => setIsMobileMenuOpen(false)}
                     />
-                    <div className="fixed right-0 top-0 z-[70] h-full w-[86%] max-w-sm border-l border-white/10 bg-[color:var(--brand-royal)]/95 p-6 shadow-2xl">
+                    <div className="fixed right-0 top-0 z-[70] h-full w-[86%] max-w-sm border-l border-white/20 bg-[color:var(--brand-royal)] p-6 shadow-2xl">
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
                                 <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[color:var(--brand-gold)] bg-[color:var(--brand-royal)]/50 text-[color:var(--brand-gold)]">
