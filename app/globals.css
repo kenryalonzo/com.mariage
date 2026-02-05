@@ -51,8 +51,8 @@
   color-scheme: light;
   --radius: 0.625rem;
 
-  /* Desaturated "Luxury" Blue (Darker, less saturated than original #0f2b6a) */
-  --brand-royal: #131C2E;
+  /* Royal Blue - Correct color code */
+  --brand-royal: #0010b0;
   /* Original Gold: #d4a017 */
   --brand-gold: #d4a017;
   --brand-white: #ffffff;

@@ -84,103 +84,199 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
             <div
                 ref={ticketRef}
                 className="w-[800px] h-[1000px] relative overflow-hidden font-sans"
-                style={{ backgroundColor: "#0f172a" }} // Royal Navy Blue Background
+                style={{
+                    background: "linear-gradient(135deg, #0a0f1e 0%, #1a2332 50%, #0f1a2e 100%)"
+                }}
             >
-                {/* Decorative Gold Frame Border */}
-                <div className="absolute inset-4 z-0" style={{ border: "2px solid #d4a017", opacity: 0.3 }} />
-                <div className="absolute inset-6 z-0" style={{ border: "1px solid #d4a017", opacity: 0.1 }} />
+                {/* Elegant Background Pattern */}
+                <div
+                    className="absolute inset-0 opacity-5"
+                    style={{
+                        backgroundImage: `radial-gradient(circle at 25% 25%, #0010b0 2px, transparent 2px),
+                                         radial-gradient(circle at 75% 75%, #d4a017 2px, transparent 2px)`,
+                        backgroundSize: "60px 60px"
+                    }}
+                />
 
-                {/* Top Ornamental Element (Simple Div) */}
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-2 bg-[#d4a017]" />
+                {/* Glowing Royal Blue Accent - Top */}
+                <div
+                    className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-[120px] opacity-20"
+                    style={{ background: "#0010b0" }}
+                />
+
+                {/* Glowing Gold Accent - Bottom */}
+                <div
+                    className="absolute bottom-0 right-0 w-80 h-80 rounded-full blur-[100px] opacity-10"
+                    style={{ background: "#d4a017" }}
+                />
+
+                {/* Premium Border Frame */}
+                <div className="absolute inset-6 z-0 rounded-2xl"
+                    style={{
+                        border: "3px solid transparent",
+                        backgroundImage: "linear-gradient(135deg, #0010b0, #d4a017)",
+                        backgroundOrigin: "border-box",
+                        backgroundClip: "border-box",
+                        WebkitMask: "linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0)",
+                        WebkitMaskComposite: "xor",
+                        maskComposite: "exclude",
+                        opacity: 0.4
+                    }}
+                />
+                <div className="absolute inset-10 z-0 rounded-xl"
+                    style={{ border: "1px solid #0010b0", opacity: 0.2 }}
+                />
+
+                {/* Decorative Corner Elements */}
+                <div className="absolute top-8 left-8 w-16 h-16 border-l-2 border-t-2 border-[#0010b0] opacity-40 rounded-tl-lg" />
+                <div className="absolute top-8 right-8 w-16 h-16 border-r-2 border-t-2 border-[#d4a017] opacity-40 rounded-tr-lg" />
+                <div className="absolute bottom-8 left-8 w-16 h-16 border-l-2 border-b-2 border-[#d4a017] opacity-40 rounded-bl-lg" />
+                <div className="absolute bottom-8 right-8 w-16 h-16 border-r-2 border-b-2 border-[#0010b0] opacity-40 rounded-br-lg" />
 
                 {/* Content Container */}
-                <div className="relative z-10 flex flex-col items-center justify-between h-full p-16">
+                <div className="relative z-10 flex flex-col items-center justify-between h-full p-20">
 
                     {/* Header Section */}
                     <div className="text-center w-full">
-                        <div className="mb-4 text-[#d4a017] tracking-[0.4em] text-sm uppercase font-semibold">
-                            {t.ticketSaveTheDate}
+                        {/* Save the Date Badge */}
+                        <div className="inline-block mb-6 px-8 py-3 rounded-full"
+                            style={{
+                                background: "linear-gradient(135deg, rgba(0, 16, 176, 0.15), rgba(212, 160, 23, 0.15))",
+                                border: "1px solid rgba(0, 16, 176, 0.3)",
+                                boxShadow: "0 0 30px rgba(0, 16, 176, 0.2)"
+                            }}>
+                            <span className="tracking-[0.3em] text-xs uppercase font-bold" style={{ color: "#0010b0" }}>
+                                {t.ticketSaveTheDate}
+                            </span>
                         </div>
 
-                        <h1 className="font-serif text-6xl font-bold mb-4 text-white">
+                        {/* Couple Initials with Glow */}
+                        <h1 className="font-serif text-7xl font-bold mb-6 text-white relative"
+                            style={{
+                                textShadow: "0 0 40px rgba(0, 16, 176, 0.3), 0 0 80px rgba(0, 16, 176, 0.1)"
+                            }}>
                             {siteConfig.couple.initials}
                         </h1>
 
-                        <div className="h-px w-24 bg-[#d4a017] mx-auto mb-6" />
+                        {/* Elegant Divider */}
+                        <div className="flex items-center justify-center gap-3 mb-8">
+                            <div className="h-px w-20" style={{ background: "linear-gradient(to right, transparent, #0010b0, transparent)" }} />
+                            <div className="w-2 h-2 rounded-full bg-[#d4a017]" />
+                            <div className="h-px w-20" style={{ background: "linear-gradient(to right, transparent, #d4a017, transparent)" }} />
+                        </div>
 
+                        {/* Tagline */}
                         <div className="max-w-md mx-auto">
-                            <h2 className="font-serif text-3xl mb-3 text-[#f8fafc]">
+                            <h2 className="font-serif text-3xl mb-4 text-white/95 leading-relaxed">
                                 {t.ticketTaglineLine1}
                             </h2>
-                            <p className="text-3xl italic font-[family-name:var(--font-script)] text-[#d4a017]">
+                            <p className="text-4xl italic font-[family-name:var(--font-script)]"
+                                style={{
+                                    background: "linear-gradient(to right, #0010b0, #d4a017)",
+                                    WebkitBackgroundClip: "text",
+                                    WebkitTextFillColor: "transparent",
+                                    backgroundClip: "text"
+                                }}>
                                 {t.ticketTaglineLine2}
                             </p>
                         </div>
                     </div>
 
-                    {/* Main Ticket Info Card */}
-                    <div className="w-full max-w-lg mt-8" style={{ backgroundColor: "#1e293b", border: "1px solid #d4a017" }}>
-                        <div className="p-8 text-center">
+                    {/* Main Ticket Info Card - Premium Glass Effect */}
+                    <div className="w-full max-w-lg mt-10 rounded-2xl overflow-hidden"
+                        style={{
+                            background: "linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9))",
+                            border: "2px solid transparent",
+                            backgroundImage: "linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9)), linear-gradient(135deg, #0010b0, #d4a017)",
+                            backgroundOrigin: "border-box",
+                            backgroundClip: "padding-box, border-box",
+                            boxShadow: "0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
+                        }}>
+                        <div className="p-10 text-center">
+                            {/* Guest Label */}
+                            <div className="inline-block mb-4 px-4 py-1 rounded-full" style={{ backgroundColor: "rgba(0, 16, 176, 0.1)", border: "1px solid rgba(0, 16, 176, 0.3)" }}>
+                                <p className="text-xs uppercase tracking-[0.25em] font-bold" style={{ color: "#0010b0" }}>
+                                    {guestText}
+                                </p>
+                            </div>
+
                             {/* Guest Name */}
-                            <p className="text-xs uppercase tracking-[0.2em] mb-3 text-[#94a3b8]">
-                                {guestText}
-                            </p>
-                            <h3 className="font-serif text-4xl text-white mb-2">
+                            <h3 className="font-serif text-5xl text-white mb-3 leading-tight"
+                                style={{ textShadow: "0 2px 20px rgba(0, 16, 176, 0.2)" }}>
                                 {guestName}
                             </h3>
                             {guestCount > 1 && (
-                                <p className="text-sm font-semibold text-[#d4a017]">
+                                <p className="text-base font-semibold text-[#d4a017] mb-6">
                                     + {guestCount - 1} {guestText.toLowerCase()}
                                 </p>
                             )}
 
-                            {/* Divider */}
-                            <div className="my-6 border-t border-[#d4a017] opacity-30" />
+                            {/* Elegant Divider */}
+                            <div className="my-8 flex items-center justify-center gap-2">
+                                <div className="h-px w-16" style={{ background: "linear-gradient(to right, transparent, #0010b0, transparent)" }} />
+                                <div className="w-1.5 h-1.5 rounded-full bg-[#d4a017]" />
+                                <div className="h-px w-16" style={{ background: "linear-gradient(to right, transparent, #d4a017, transparent)" }} />
+                            </div>
 
-                            {/* Date & Location */}
-                            <div className="space-y-4">
-                                <div className="flex flex-col items-center gap-1">
-                                    <span className="text-[#d4a017] uppercase text-xs tracking-wider font-semibold">
+                            {/* Date & Location - Enhanced */}
+                            <div className="space-y-6">
+                                <div className="flex flex-col items-center gap-2 p-4 rounded-xl" style={{ backgroundColor: "rgba(255, 255, 255, 0.05)" }}>
+                                    <span className="uppercase text-xs tracking-[0.2em] font-bold flex items-center gap-2" style={{ color: "#0010b0" }}>
+                                        <span className="w-1 h-1 rounded-full" style={{ backgroundColor: "#0010b0" }} />
                                         {t.ticketDateLabel}
+                                        <span className="w-1 h-1 rounded-full" style={{ backgroundColor: "#0010b0" }} />
                                     </span>
-                                    <span className="text-lg text-[#f1f5f9]">{dateText}</span>
+                                    <span className="text-xl font-semibold text-white">{dateText}</span>
                                 </div>
-                                <div className="flex flex-col items-center gap-1">
-                                    <span className="text-[#d4a017] uppercase text-xs tracking-wider font-semibold">
+                                <div className="flex flex-col items-center gap-2 p-4 rounded-xl" style={{ backgroundColor: "rgba(255, 255, 255, 0.05)" }}>
+                                    <span className="text-[#d4a017] uppercase text-xs tracking-[0.2em] font-bold flex items-center gap-2">
+                                        <span className="w-1 h-1 rounded-full bg-[#d4a017]" />
                                         {t.ticketVenueLabel}
+                                        <span className="w-1 h-1 rounded-full bg-[#d4a017]" />
                                     </span>
-                                    <span className="text-lg text-[#f1f5f9]">{venueText}</span>
+                                    <span className="text-xl font-semibold text-white">{venueText}</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     {/* Footer Section with QR */}
-                    <div className="w-full flex flex-col items-center mt-12 gap-8">
-                        {/* QR Code Container */}
-                        <div className="p-3 bg-white shadow-2xl" style={{ border: "4px solid #d4a017" }}>
-                            {qrCodeUrl ? (
-                                /* eslint-disable-next-line @next/next/no-img-element */
-                                <img src={qrCodeUrl} alt={t.ticketQrAlt} className="w-32 h-32 block" />
-                            ) : (
-                                <div className="w-32 h-32 bg-gray-200 animate-pulse" />
-                            )}
+                    <div className="w-full flex flex-col items-center mt-10 gap-6">
+                        {/* QR Code Container - Premium Style */}
+                        <div className="relative">
+                            {/* Glow effect behind QR */}
+                            <div className="absolute inset-0 blur-xl opacity-20 scale-110" style={{ backgroundColor: "#0010b0" }} />
+                            <div className="relative p-4 bg-white rounded-2xl shadow-2xl"
+                                style={{
+                                    border: "3px solid transparent",
+                                    backgroundImage: "linear-gradient(white, white), linear-gradient(135deg, #0010b0, #d4a017)",
+                                    backgroundOrigin: "border-box",
+                                    backgroundClip: "padding-box, border-box"
+                                }}>
+                                {qrCodeUrl ? (
+                                    /* eslint-disable-next-line @next/next/no-img-element */
+                                    <img src={qrCodeUrl} alt={t.ticketQrAlt} className="w-36 h-36 block rounded-lg" />
+                                ) : (
+                                    <div className="w-36 h-36 bg-gray-200 animate-pulse rounded-lg" />
+                                )}
+                            </div>
                         </div>
 
-                        {/* Verse */}
-                        <div className="text-center">
-                            <p className="text-sm italic text-[#94a3b8] mb-1">
+                        {/* Verse - Enhanced Typography */}
+                        <div className="text-center max-w-lg px-6 py-4 rounded-xl backdrop-blur-sm" style={{ backgroundColor: "rgba(255, 255, 255, 0.05)" }}>
+                            <p className="text-sm italic mb-2 leading-relaxed" style={{ color: "rgba(255, 255, 255, 0.7)" }}>
                                 "Si donc quelqu'un se conserve pur... il sera un vase d'honneur"
                             </p>
-                            <p className="text-xs font-bold text-[#d4a017] uppercase tracking-widest">
-                                2 Timothée 2:21
-                            </p>
+                            <div className="flex items-center justify-center gap-2">
+                                <div className="h-px w-8" style={{ background: "linear-gradient(to right, transparent, #d4a017)" }} />
+                                <p className="text-xs font-bold uppercase tracking-[0.2em]" style={{ color: "#d4a017" }}>
+                                    2 Timothée 2:21
+                                </p>
+                                <div className="h-px w-8" style={{ background: "linear-gradient(to left, transparent, #d4a017)" }} />
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                {/* Bottom Ornamental Element */}
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-40 h-2 bg-[#d4a017]" />
             </div>
         );
     }
