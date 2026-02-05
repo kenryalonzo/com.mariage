@@ -78,7 +78,7 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
                     ? "2. Mai 2026 • 14:00 Uhr"
                     : "May 2, 2026 • 2:00 PM";
         const guestText = t.ticketGuestLabel;
-        const venueText = siteConfig.locations.ceremony.label === "Lieu à confirmer" ? t.ticketVenueTbc : siteConfig.locations.ceremony.label;
+        const venueText = siteConfig.locations.ceremony.label;
 
         return (
             <div
@@ -167,7 +167,7 @@ const InvitationTicket = forwardRef<InvitationTicketRef, InvitationTicketProps>(
 
                         {/* Tagline */}
                         <div className="max-w-md mx-auto">
-                            <h2 className="font-serif text-3xl mb-4 text-white/95 leading-relaxed">
+                            <h2 className="font-serif text-3xl mb-4 leading-relaxed" style={{ color: "rgba(255, 255, 255, 0.95)" }}>
                                 {t.ticketTaglineLine1}
                             </h2>
                             <p className="text-4xl italic font-[family-name:var(--font-script)]"

@@ -73,10 +73,11 @@ export default function Story({ lang }: StoryProps) {
                             <video
                                 id="story-video"
                                 controls
+                                loop
                                 playsInline
                                 preload="metadata"
                                 className="h-[240px] w-full object-cover sm:h-[360px] md:h-[420px]"
-                                poster="/story-poster.jpg"
+                                poster="/story-poster.jpeg"
                                 src="/story.mp4"
                             />
                         </div>

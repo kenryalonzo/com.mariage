@@ -23,7 +23,7 @@ export default function Gallery({ lang }: GalleryProps) {
     return (
         <section id="galerie" className="relative bg-gradient-to-b from-white via-gray-50 to-white overflow-hidden">
             {/* Decorative Background Elements */}
-            <div className="absolute top-20 left-10 w-72 h-72 bg-[#8be92a]/5 rounded-full blur-3xl" />
+            <div className="absolute top-20 left-10 w-72 h-72 bg-[#0010b0]/5 rounded-full blur-3xl" />
             <div className="absolute bottom-20 right-10 w-96 h-96 bg-[#d4a017]/5 rounded-full blur-3xl" />
 
             <div className="mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 relative z-10">

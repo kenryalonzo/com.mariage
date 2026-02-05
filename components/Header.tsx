@@ -139,12 +139,12 @@ export default function Header({ lang, setLang, onOpenRSVP }: HeaderProps) {
                 <div id="mobile-menu" className="md:hidden">
                     <div
                         className="fixed inset-0 z-[60]"
-                        style={{ backgroundColor: '#131C2E' }}
+                        style={{ backgroundColor: '#0010b0' }}
                         onClick={() => setIsMobileMenuOpen(false)}
                     />
                     <div
                         className="fixed right-0 top-0 z-[70] h-auto max-h-screen w-[86%] max-w-sm border-l-2 border-[#d4a017]/40 p-6 shadow-[0_0_30px_rgba(0,0,0,0.8)] overflow-y-auto animate-in slide-in-from-right duration-300"
-                        style={{ backgroundColor: '#131C2E' }}
+                        style={{ backgroundColor: '#0010b0' }}
                     >
                         <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2">
